@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Show me our top customers by total spend who are currently active.",
+    "sql": "SELECT c.CUST_FIRST_NAME, c.CUST_LAST_NAME, SUM(oi.UNIT_PRICE_USD * oi.QUANTITY) AS TOTAL_SPEND FROM CUSTOMERS c JOIN ORDERS o ON c.CUSTOMER_ID = o.CUSTOMER_ID JOIN ORDER_ITEMS oi ON o.ORDER_ID = oi.ORDER_ID WHERE c.IS_ACTIVE_FLAG = TRUE GROUP BY c.CUST_FIRST_NAME, c.CUST_LAST_NAME ORDER BY TOTAL_SPEND DESC LIMIT 3;"
+  },
+  {
+    "question": "How many orders were placed by inactive customers?",
+    "sql": "SELECT COUNT(*) FROM ORDERS o JOIN CUSTOMERS c ON o.CUSTOMER_ID = c.CUSTOMER_ID WHERE c.IS_ACTIVE_FLAG = FALSE;"
+  },
+  {
+    "question": "What is the average order total price by market segment?",
+    "sql": "SELECT c.MARKET_SEGMENT, AVG(o.ORDER_TOTAL_PRICE) AS AVG_ORDER_PRICE FROM CUSTOMERS c JOIN ORDERS o ON c.CUSTOMER_ID = o.CUSTOMER_ID GROUP BY c.MARKET_SEGMENT;"
+  },
+  {
+    "question": "List all orders placed in the last 6 months along with the customer's name.",
+    "sql": "SELECT c.CUST_FIRST_NAME, c.CUST_LAST_NAME, o.ORDER_ID, o.ORDER_DATE, o.ORDER_TOTAL_PRICE FROM ORDERS o JOIN CUSTOMERS c ON o.CUSTOMER_ID = c.CUSTOMER_ID WHERE o.ORDER_DATE >= DATEADD(MONTH, -6, CURRENT_DATE()) ORDER BY o.ORDER_DATE DESC;"
+  },
+  {
+    "question": "Find order items where the quantity purchased was more than 20 units and the order is still open.",
+    "sql": "SELECT oi.ORDER_ID, oi.PRODUCT_ID, oi.QUANTITY, oi.UNIT_PRICE_USD FROM ORDER_ITEMS oi JOIN ORDERS o ON oi.ORDER_ID = o.ORDER_ID WHERE oi.QUANTITY > 20 AND o.ORDER_STATUS = 'O';"
+  }
+]

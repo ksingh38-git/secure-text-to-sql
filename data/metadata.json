@@ -1,0 +1,41 @@
+{
+  "tables": [
+    {
+      "table_name": "CUSTOMERS",
+      "description": "Contains one row per customer, including their name, market segment, and whether they are currently an active customer.",
+      "columns": [
+        {"name": "CUSTOMER_ID", "type": "NUMBER", "description": "Unique identifier for a customer. Joins to ORDERS.CUSTOMER_ID."},
+        {"name": "CUST_FIRST_NAME", "type": "STRING", "description": "Customer's first name or business name."},
+        {"name": "CUST_LAST_NAME", "type": "STRING", "description": "Customer's last name or account label."},
+        {"name": "MARKET_SEGMENT", "type": "STRING", "description": "Business segment the customer belongs to, e.g. AUTOMOBILE, BUILDING."},
+        {"name": "IS_ACTIVE_FLAG", "type": "BOOLEAN", "description": "TRUE if the customer is currently active, FALSE if inactive."}
+      ]
+    },
+    {
+      "table_name": "ORDERS",
+      "description": "Contains one row per customer order, including order date, status, and total price.",
+      "columns": [
+        {"name": "ORDER_ID", "type": "NUMBER", "description": "Unique identifier for an order. Joins to ORDER_ITEMS.ORDER_ID."},
+        {"name": "CUSTOMER_ID", "type": "NUMBER", "description": "Identifies which customer placed the order. Joins to CUSTOMERS.CUSTOMER_ID."},
+        {"name": "ORDER_DATE", "type": "DATE", "description": "The date the order was placed."},
+        {"name": "ORDER_STATUS", "type": "STRING", "description": "Status of the order, e.g. O (open), F (fulfilled)."},
+        {"name": "ORDER_TOTAL_PRICE", "type": "NUMBER", "description": "Total price recorded for the order."}
+      ]
+    },
+    {
+      "table_name": "ORDER_ITEMS",
+      "description": "Contains one row per line item within an order, including quantity and unit price. Used to calculate actual spend per order.",
+      "columns": [
+        {"name": "ORDER_ID", "type": "NUMBER", "description": "Identifies which order this line item belongs to. Joins to ORDERS.ORDER_ID."},
+        {"name": "LINE_ITEM_ID", "type": "NUMBER", "description": "Line number within the order."},
+        {"name": "PRODUCT_ID", "type": "NUMBER", "description": "Identifies the product purchased."},
+        {"name": "QUANTITY", "type": "NUMBER", "description": "Number of units purchased in this line item."},
+        {"name": "UNIT_PRICE_USD", "type": "NUMBER", "description": "Price per unit in US dollars. Multiply by QUANTITY for total spend on this line."}
+      ]
+    }
+  ],
+  "relationships": [
+    "CUSTOMERS.CUSTOMER_ID = ORDERS.CUSTOMER_ID",
+    "ORDERS.ORDER_ID = ORDER_ITEMS.ORDER_ID"
+  ]
+}
